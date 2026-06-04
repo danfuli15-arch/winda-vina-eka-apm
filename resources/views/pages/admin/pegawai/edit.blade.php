@@ -32,6 +32,9 @@
                                                 </ul>
                                             </div>
                                             <div class="card-body">
+                                            <form action="/pegawai/{{  $dataPegawai->id }}" method="POST">
+                                                @csrf
+                                                @method('PUT')
                                                 <div class="tab-content" id="custom-tabs-three-tabContent">
                                                     <div class="tab-pane fade show active" id="custom-tabs-three-home"
                                                         role="tabpanel" aria-labelledby="custom-tabs-three-home-tab">
@@ -40,34 +43,45 @@
                                                                 <label for="textNik">NIK</label>
                                                                 <input type="text" name="textNik" id="textNik"
                                                                     class="form form-control"
-                                                                    placeholder="Contoh : 320717XXXXXXX">
+                                                                    placeholder="Contoh : 320717XXXXXXX" value="{{ $dataPegawai->nik }}">
+                                                                     @error('textNik')
+                                                <small class="text-danger">{{ $message }}</small>
+                                                @enderror
                                                             </div>
                                                             <div class="form form-group">
                                                                 <label for="textNama">Nama</label>
                                                                 <input type="text" name="textNama" id="textNama"
-                                                                    class="form form-control"
-                                                                    placeholder="Nama Lengkap">
+                                                                    class="form form-control" value="{{ $dataPegawai->name }}" placeholder="Nama Lengkap">
+                                                                     @error('textNama')
+                                                <small class="text-danger">{{ $message }}</small>
+                                                @enderror
                                                             </div>
                                                             <div class="form form-group">
-                                                                <label for="selectJenisKelamin">Jenis Kelamin</label>
-                                                                <select name="selectJenisKelamin"
-                                                                    id="selectJenisKelamin" class="form form-control">
-                                                                    <option value="">-- Pilih Jenis Kelamin --</option>
-                                                                    <option value="Laki-laki">Laki-laki</option>
-                                                                    <option value="Perempuan">Perempuan</option>
-                                                                </select>
-                                                            </div>
+                                            <label for="selectJenisKelamin">Jenis Kelamin</label>
+                                            <select name="selectJenisKelamin" id="selectJenisKelamin"
+                                                class="form form-control">
+                                                <option value="">-- Pilih Jenis Kelamin --</option>
+                                                <option value="Laki-laki" {{ $dataPegawai->jeniskelamin == 'Laki-laki' ? 'selected':'' }}>Laki-laki</option>
+                                                <option value="Perempuan" {{ $dataPegawai->jeniskelamin == 'Perempuan' ? 'selected':'' }}>Perempuan</option>
+                                            </select>
+                                        </div>
                                                             <div class="form form-group">
                                                                 <label for="textNoTelepon">No Telepon</label>
                                                                 <input type="text" class="form form-control"
-                                                                    id="textNoTelepon" placeholder="contoh : +627788788787">
+                                                                    id="textNoTelepon" placeholder="contoh : +627788788787" name="textNoTelepon" value="{{ $dataPegawai->no_telp }}">
+                                                                @error('textNoTelepon')
+                                                                <small class="text-danger">{{ $message }}</small>
+                                                                @enderror
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6 col-sm-12">
                                                             <div class="form form-group">
                                                                 <label for="textAlamat">Alamat</label>
                                                                 <textarea name="textAlamat" id="textAlamat" cols="30"
-                                                                    rows="1" class="form form-control" placeholder="Alamat Lengkap"></textarea>
+                                                                    rows="1" class="form form-control" placeholder="Alamat Lengkap">{{ $dataPegawai->alamat }}</textarea>
+                                                                     @error('textAlamat')
+                                                <small class="text-danger">{{ $message }}</small>
+                                                @enderror
                                                             </div>
 
                                                             <div class="form form-group">
@@ -75,41 +89,53 @@
                                                                 <select name="selectJabatan" id="selectJabatan"
                                                                     class="form form-control">
                                                                     <option value="">-- Pilih Jabatan --</option>
-                                                                    <option value="Admin">Admin</option>
-                                                                    <option value="Petugas">Petugas</option>
+                                                                    <option value="Admin" {{ $dataPegawai->role == 'Admin' ? 'selected' : '' }}>Admin</option>
+                                                                    <option value="Petugas" {{ $dataPegawai->role == 'Petugas' ? 'selected' : '' }}>Petugas</option>
                                                                 </select>
                                                             </div>
                                                             <div class="form form-group">
                                                                 <label for="textEmail">Email</label>
                                                                 <input type="email" name="textEmail"
-                                                                    class="form form-control" id="textEmail" placeholder="contoh : apm@gmail.com">
+                                                                    class="form form-control" id="textEmail" placeholder="contoh : apm@gmail.com" value="{{ $dataPegawai->email }}">
+                                                                     @error('textEmail')
+                                                <small class="text-danger">{{ $message }}</small>
+                                                @enderror
                                                             </div>
                                                         </div>
                                                         <div class="col-md-12 col-sm-12">
-                                                            <a href="pegawai.html"
-                                                                class="btn btn-success btn-md">
+                                                            <button type="submit" class="btn btn-success btn-md">
                                                                 <li class="fa fa-save"></li> Simpan
-                                                            </a href="/masyarakat.html">
+                                                            </button>
                                                         </div>
                                                     </div>
+                                                
                                                     <div class="tab-pane fade" id="custom-tabs-three-profile"
                                                         role="tabpanel" aria-labelledby="custom-tabs-three-profile-tab">
+                                                      
                                                         <div class="col-md-6 col-xs-6">
                                                             <div class="form form-group">
                                                                 <label for="textPassword">New Password</label>
                                                                 <input type="password" name="textPassword"
-                                                                    class="form form-control" id="textPassword">
+                                                                    class="form form-control" id="textPassword" autocomplete="new-password">
+                                                                @error('textPassword')
+                                                                <small class="text-danger">{{ $message }}</small>
+                                                                @enderror
                                                             </div>
                                                             <div class="form form-group">
                                                                 <label for="textNewPassword">Confirm Password</label>
-                                                                <input type="password" name="textNewPassword"
-                                                                    class="form form-control" id="textNewPassword">
+                                                                <input type="password" name="textPassword_confirmation"
+                                                                    class="form form-control" id="textNewPassword" autocomplete="new-password">
+                                                                @error('textPassword_confirmation')
+                                                                <small class="text-danger">{{ $message }}</small>
+                                                                @enderror
                                                             </div>
                                                             <div class="form form-group">
-                                                                <a href="pegawai.html" class="btn btn-success btn-md"><li class="fa fa-save"></li> Ubah Password</a>
+                                                                <button type="submit" class="btn btn-success btn-md">
+                                                                    <li class="fa fa-save"></li> Ubah Password
+                                                                </button>
                                                             </div>
                                                         </div>
-
+                                                    </form>
                                                     </div>
                                                 </div>
                                             </div>

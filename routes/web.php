@@ -32,3 +32,4 @@ Route::get('/profileuser', [UserProfileController::class, 'index']);
 
 // atuthtentication
 Route::post('/authadmin', [LoginAdminController::class, 'authadmin']);
+Route::any('/dataTableLaporan', [LaporanMasukController::class, 'getDataLaporan']);

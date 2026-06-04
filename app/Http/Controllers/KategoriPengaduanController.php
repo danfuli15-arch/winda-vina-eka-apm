@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\kategori_pengaduan;
 use Illuminate\Http\Request;
 
 class KategoriPengaduanController extends Controller
@@ -15,7 +16,8 @@ class KategoriPengaduanController extends Controller
             'title'   => 'APM | Kategori',
             'header'         => 'Kategori',
             'breadcrumb1'    => 'Kategori',
-            'breadcrumb2'    => 'Index'
+            'breadcrumb2'    => 'Index',
+            'dataKategori' => kategori_pengaduan::all()
         ]);
     }
 
@@ -37,7 +39,18 @@ class KategoriPengaduanController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'textNamaKategori' => 'required',
+            'textDeskripsi' => 'required'
+
+        ]);
+        $dataSimpanKategori =[
+            'namakategori' => $request->textNamaKategori,
+            'deskripsi' => $request->textDeskripsi
+         ];
+        kategori_pengaduan::create($dataSimpanKategori);
+        return redirect('/kategori');
+        
     }
 
     /**
@@ -57,7 +70,8 @@ class KategoriPengaduanController extends Controller
                'title'   => 'APM | Kategori',
             'header'         => 'Kategori',
             'breadcrumb1'    => 'Kategori',
-            'breadcrumb2'    => 'Edit'
+            'breadcrumb2'    => 'Edit',
+            'dataKategori' => kategori_pengaduan::where('id', $id)->first()
         ]);
     }
 
@@ -66,7 +80,17 @@ class KategoriPengaduanController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+         $request->validate([
+            'textNamaKategori' => 'required',
+            'textDeskripsi' => 'required'
+
+        ]);
+        $dataSimpanKategori =[
+            'namakategori' => $request->textNamaKategori,
+            'deskripsi' => $request->textDeskripsi
+         ];
+        kategori_pengaduan::where('id', $id)->update($dataSimpanKategori);
+        return redirect('/kategori');
     }
 
     /**

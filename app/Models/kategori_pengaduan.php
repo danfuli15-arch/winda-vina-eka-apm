@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class kategori_pengaduan extends Model
 {
     use Hasfactory;
-    protected $illable = [
+    protected $fillable = [
         'namakategori',
         'deskripsi',
     ];

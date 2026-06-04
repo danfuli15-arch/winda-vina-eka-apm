@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class PegawaiController extends Controller
@@ -15,7 +16,9 @@ class PegawaiController extends Controller
               'title'   => 'APM | Pegawai',
             'header'         => 'Pegawai',
             'breadcrumb1'    => 'Pegawai',
-            'breadcrumb2'    => 'Index'
+            'breadcrumb2'    => 'Index',
+            'dataPegawai' => User::whereIn('role', ['Admin', 'Petugas'])->get()
+           
         ]);
     }
 
@@ -37,7 +40,28 @@ class PegawaiController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'textNik' => 'required|unique:users,nik',
+            'textNama' => 'required',
+            'selectJenisKelamin' => 'required',
+            'textNoTelepon' => 'required',
+            'textAlamat' => 'required',
+            'selectJabatan' => 'required',
+            'textEmail' => 'required|unique:users,email',
+            'textPassword' => 'required'
+        ]);
+        $dataSimpanPegawai =[
+            'nik' => $request->textNik,
+            'name' => $request->textNama,
+            'jeniskelamin' => $request->selectJenisKelamin,
+            'no_telp' => $request->textNoTelepon,
+            'alamat' => $request->textAlamat,
+            'email' => $request->textEmail,
+            'password' => bcrypt($request->textPassword),
+            'role' => $request->selectJabatan
+        ];
+        User::create($dataSimpanPegawai);
+        return redirect('/pegawai');
     }
 
     /**
@@ -57,7 +81,8 @@ class PegawaiController extends Controller
               'title'   => 'APM | Pegawai',
             'header'         => 'Pegawai',
             'breadcrumb1'    => 'Pegawai',
-            'breadcrumb2'    => 'Edit'
+            'breadcrumb2'    => 'Edit',
+            'dataPegawai' => User::whereIn('id', [$id])->first()
         ]);
     }
 
@@ -66,7 +91,32 @@ class PegawaiController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+         $request->validate([
+            'textNik' => 'required|unique:users,nik,' . $id,
+            'textNama' => 'required',
+            'selectJenisKelamin' => 'required',
+            'textNoTelepon' => 'required',
+            'textAlamat' => 'required',
+            'selectJabatan' => 'required',
+            'textEmail' => 'required|unique:users,email,' . $id,
+            'textPassword' => ['nullable', 'confirmed',],
+        ]);
+        $dataSimpanPegawai =[
+            'nik' => $request->textNik,
+            'name' => $request->textNama,
+            'jeniskelamin' => $request->selectJenisKelamin,
+            'no_telp' => $request->textNoTelepon,
+            'alamat' => $request->textAlamat,
+            'email' => $request->textEmail,
+            'password' => bcrypt($request->textPassword),
+            'role' => $request->selectJabatan
+            
+        ];
+        if($request->filled('textPassword')){
+            $dataSimpanPegawai['password'] = bcrypt($request->textPassword);
+        }
+        User::where('id', $id)->update($dataSimpanPegawai);
+        return redirect('/pegawai');
     }
 
     /**

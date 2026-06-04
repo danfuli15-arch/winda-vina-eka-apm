@@ -2,7 +2,7 @@
 @section('contentuser')
  <section class="inner-page">
             <div class="container table-responsive">
-                <a href="user-pengaduanku.html" class="btn btn-warning btn-md"> Kembali</a>
+                <a href="/pengaduanku" class="btn btn-warning btn-md"> Kembali</a>
                 <hr>
                 <p>
                 <div class="row">

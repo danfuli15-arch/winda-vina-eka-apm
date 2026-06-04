@@ -42,7 +42,7 @@
   <header id="header" class="fixed-top">
     <div class="container d-flex align-items-center justify-content-between">
 
-      <h1 class="logo"><a href="index.html">APM</a></h1>
+      <h1 class="logo"><a href="/index">APM</a></h1>
       <!-- Uncomment below if you prefer to use an image logo -->
       <!-- <a href="index.html" class="logo"><img src="assets/img/logo.png" alt="" class="img-fluid"></a> -->
 
@@ -153,10 +153,10 @@
                   <input type="email" class="form form-control" id="textEmail">
                 </div>
                 <div class="form form-group">
-                  <label for="textPasswordLogin">Email</label>
+                  <label for="textPasswordLogin">Password</label>
                   <input type="password" class="form form-control" id="textPasswordLogin">
                 </div>
-                <a href="user-pengaduanku.html" class="btn btn-success btn-md mt-3 d-flex"><i class="icon bi bi-lock"></i> Login</a>
+                <a href="/pengaduanku" class="btn btn-success btn-md mt-3 d-flex"><i class="icon bi bi-lock"></i> Login</a>
               </div>
             </div>
           </div>
